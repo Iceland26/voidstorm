@@ -1,0 +1,39 @@
+/* VOIDSTORM page chrome only: black letterbox, canvas scaled to the window
+   while keeping its 1280x800 aspect. No game logic lives here. */
+* { box-sizing: border-box; }
+html, body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  background: #02030a;
+  overflow: hidden;
+  font-family: "Courier New", ui-monospace, monospace;
+}
+#stage {
+  width: 100vw;
+  height: calc(100vh - 28px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+#game {
+  max-width: 100%;
+  max-height: 100%;
+  width: auto;
+  height: auto;
+  aspect-ratio: 1280 / 800;
+  display: block;
+  background: #05060f;
+  cursor: none;
+  outline: none;
+}
+#hint {
+  margin: 0;
+  height: 28px;
+  line-height: 28px;
+  text-align: center;
+  color: #5c6f96;
+  font-size: 12px;
+  letter-spacing: 1px;
+  user-select: none;
+}
