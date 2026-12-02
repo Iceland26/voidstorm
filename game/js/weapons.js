@@ -70,16 +70,16 @@ export function drawBolts(ctx) {
   ctx.globalCompositeOperation = 'lighter';
   ctx.lineCap = 'round';
   for (const b of G.bolts) {
-    const tx = b.x - b.vx * 0.028;
-    const ty = b.y - b.vy * 0.028;
+    const tx = b.x - b.vx * 0.05;
+    const ty = b.y - b.vy * 0.05;
     ctx.strokeStyle = 'rgba(255,243,176,0.35)';
-    ctx.lineWidth = 7;
+    ctx.lineWidth = 9;
     ctx.beginPath();
     ctx.moveTo(tx, ty);
     ctx.lineTo(b.x, b.y);
     ctx.stroke();
     ctx.strokeStyle = COLORS.bolt;
-    ctx.lineWidth = 2.4;
+    ctx.lineWidth = 3.4;
     ctx.beginPath();
     ctx.moveTo(tx, ty);
     ctx.lineTo(b.x, b.y);

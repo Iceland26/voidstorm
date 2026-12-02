@@ -111,7 +111,7 @@ export function damageBoss(amount) {
   const b = G.boss;
   if (!b || b.warpT > 0) return false;
   b.hp -= amount;
-  b.flash = 0.06;
+  b.flash = 0.11;
   G.stats.hits++;
   if (b.hp > 0) return false;
   killBoss();

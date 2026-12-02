@@ -37,9 +37,9 @@ export function spawnBurst(x, y, color, count, speed, shapeSides = 0) {
       x, y,
       vx: Math.cos(angle) * v,
       vy: Math.sin(angle) * v,
-      life: 0.45 + Math.random() * 0.4,
-      maxLife: 0.85,
-      size: 2 + Math.random() * 3,
+      life: 0.55 + Math.random() * 0.45,
+      maxLife: 1,
+      size: 3 + Math.random() * 4,
       color,
     });
   }
@@ -143,7 +143,7 @@ export function drawParticles(ctx) {
     ctx.globalCompositeOperation = 'lighter';
     ctx.globalAlpha = alpha;
     ctx.strokeStyle = r.color;
-    ctx.lineWidth = 3 + 3 * alpha;
+    ctx.lineWidth = 4 + 5 * alpha;
     ctx.beginPath();
     ctx.arc(r.x, r.y, r.radius, 0, Math.PI * 2);
     ctx.stroke();
@@ -151,9 +151,12 @@ export function drawParticles(ctx) {
   }
   ctx.save();
   ctx.textAlign = 'center';
-  ctx.font = 'bold 19px "Courier New", monospace';
+  ctx.font = 'bold 27px "Courier New", monospace';
   for (const p of G.popups) {
     ctx.globalAlpha = clamp(p.life / p.maxLife, 0, 1);
+    ctx.lineWidth = 5;
+    ctx.strokeStyle = 'rgba(2,3,10,0.9)';
+    ctx.strokeText(p.text, p.x, p.y);
     ctx.fillStyle = p.color;
     ctx.fillText(p.text, p.x, p.y);
   }

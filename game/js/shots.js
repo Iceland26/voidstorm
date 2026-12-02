@@ -26,6 +26,22 @@ function placePlayer(x, y, weapon = 'single') {
   }
 }
 
+/** A burst already mid-expansion: sparks/shards placed along their flight
+ * paths, because the frozen frame never runs updateParticles to spread them. */
+function scatterBurst(x, y, color, count, radius) {
+  for (let i = 0; i < count; i++) {
+    const a = Math.random() * Math.PI * 2;
+    const d = radius * (0.25 + Math.random() * 0.75);
+    G.particles.push({
+      kind: i % 3 === 0 ? 'shard' : 'spark',
+      x: x + Math.cos(a) * d, y: y + Math.sin(a) * d,
+      vx: 0, vy: 0, life: 0.8, maxLife: 1,
+      size: i % 3 === 0 ? 8 : 4, color,
+      rot: Math.random() * 3, spin: 0, sides: 4,
+    });
+  }
+}
+
 function scatterCores(points) {
   for (const [x, y] of points) {
     G.cores.push({ x, y, vx: 0, vy: 0, life: 8, spin: Math.random() * 3 });
@@ -56,7 +72,11 @@ export function stageShot(name) {
     spawnEnemy('Dart', 880, 480);
     spawnEnemy('Loom', 220, 520);
     for (const e of G.enemies) e.warpT = 0;
-    spawnBurst(430, 340, COLORS.gyre, 12, 220, 4);
+    spawnBurst(430, 340, COLORS.gyre, 20, 280, 4);
+    scatterBurst(430, 340, COLORS.gyre, 18, 70);
+    spawnRing(430, 340, COLORS.gyre, 120);
+    spawnBurst(1050, 560, COLORS.dart, 16, 260, 3);
+    scatterBurst(1050, 560, COLORS.dart, 14, 60);
     return;
   }
   if (name === 'climax') {
@@ -87,9 +107,27 @@ export function stageShot(name) {
     if (dart) { dart.warpT = 0; spawnBurst(980, 420, COLORS.dart, 14, 260, 3); }
     spawnEnemy('Loom', 180, 220).warpT = 0;
     spawnEnemy('Dart', 1090, 260).warpT = 0;
-    scatterCores([[560, 480], [720, 500], [480, 560], [800, 560], [640, 430], [900, 620]]);
-    spawnPopup(300, 350, '+2400', '#FFF3B0');
-    spawnPopup(980, 390, '+1200', '#FFF3B0');
+    spawnEnemy('Gyre', 1080, 560).warpT = 0;
+    spawnEnemy('Dart', 210, 620).warpT = 0;
+    spawnEnemy('Gyre', 420, 180).warpT = 0;
+    const bulwark = spawnEnemy('Bulwark', 950, 190);
+    if (bulwark) { bulwark.warpT = 0; bulwark.hp = 6; }
+    scatterBurst(300, 380, COLORS.gyre, 22, 85);
+    scatterBurst(980, 420, COLORS.dart, 18, 70);
+    scatterBurst(760, 330, COLORS.boss, 14, 60);
+    // Vex's bolt stream frozen mid-flight toward the boss, muzzle lit.
+    G.player.muzzle = 0.06;
+    for (let i = 0; i < 4; i++) {
+      const a = -Math.PI / 2.4;
+      const d = 70 + i * 62;
+      G.bolts.push({ x: 640 + Math.cos(a) * d, y: 590 + Math.sin(a) * d, vx: Math.cos(a) * 720, vy: Math.sin(a) * 720, pierce: 0, life: 1.1 });
+    }
+    spawnBurst(760, 330, COLORS.boss, 16, 260, 8);
+    spawnRing(300, 380, COLORS.gyre, 130);
+    spawnRing(980, 420, COLORS.dart, 110);
+    scatterCores([[560, 480], [720, 500], [480, 560], [800, 560], [640, 430], [900, 620], [380, 500], [1040, 660], [250, 430]]);
+    spawnPopup(300, 340, '+2400', '#FFF3B0');
+    spawnPopup(980, 380, '+1200', '#FFF3B0');
     gridImpulse(300, 380, 110);
     gridImpulse(980, 420, 110);
     gridImpulse(640, 250, 80);
@@ -128,13 +166,17 @@ export function stageShot(name) {
         seg.y = pt.y;
       });
     }
-    const bulwark = spawnEnemy('Bulwark', 640, 150);
+    const bulwark = spawnEnemy('Bulwark', 640, 178);
     if (bulwark) { bulwark.warpT = 0; bulwark.hp = 5; }
     spawnEnemy('Gyre', 300, 300).warpT = 0;
     spawnEnemy('Dart', 1080, 480).warpT = 0;
     spawnEnemy('Loom', 150, 560).warpT = 0;
     spawnEnemy('Gyre', 260, 180).warpT = 0;
     spawnEnemy('Dart', 1120, 660).warpT = 0;
+    spawnEnemy('Dart', 420, 420).warpT = 0;
+    spawnEnemy('Gyre', 880, 560).warpT = 0;
+    spawnBurst(880, 560, COLORS.gyre, 18, 280, 4);
+    scatterBurst(880, 560, COLORS.gyre, 20, 75);
     for (let i = 0; i < 3; i++) {
       const a = -Math.PI / 2 + [-0.16, 0, 0.16][i];
       G.bolts.push({ x: 620 + Math.cos(a) * 150, y: 600 + Math.sin(a) * 150, vx: Math.cos(a) * 720, vy: Math.sin(a) * 720, pierce: 0, life: 1.1 });
@@ -143,8 +185,9 @@ export function stageShot(name) {
     fireEnemyBolt(760, 500, Math.PI + 0.5, 210);
     spawnPopup(560, 540, 'GRAZE +450', '#6FF7FF');
     scatterCores([[560, 560], [600, 540], [660, 520], [700, 500], [740, 480]]);
-    spawnBurst(640, 150, COLORS.bulwark, 8, 160, 6);
-    gridImpulse(640, 150, 30);
+    spawnBurst(640, 178, COLORS.bulwark, 8, 160, 6);
+    scatterBurst(640, 178, COLORS.bulwark, 12, 55);
+    gridImpulse(640, 178, 30);
     settleGrid();
     mouse.x = 640;
     mouse.y = 380; // reticle on the Serpent, where the TRIPLE fan is aimed

@@ -147,7 +147,7 @@ export function updateEnemies(dt, speedScale) {
 export function damageEnemy(e, amount, bolt) {
   if (e.warpT > 0) return false;
   e.hp -= amount;
-  e.flash = 0.06;
+  e.flash = 0.11;
   G.stats.hits++;
   if (e.hp > 0) return false;
   killEnemy(e, true, bolt);
@@ -174,9 +174,11 @@ export function killEnemy(e, scored, bolt) {
   const st = STATS[e.kind];
   const idx = G.enemies.indexOf(e);
   if (idx !== -1) G.enemies.splice(idx, 1);
-  spawnBurst(e.x, e.y, st.color, e.kind === 'Bulwark' ? 26 : 14, e.kind === 'Bulwark' ? 320 : 260, st.sides);
-  spawnRing(e.x, e.y, st.color, e.kind === 'Bulwark' ? 160 : 90);
+  spawnBurst(e.x, e.y, st.color, e.kind === 'Bulwark' ? 42 : 24, e.kind === 'Bulwark' ? 380 : 300, st.sides);
+  spawnBurst(e.x, e.y, '#FFFFFF', e.kind === 'Bulwark' ? 14 : 8, 220, 0);
+  spawnRing(e.x, e.y, st.color, e.kind === 'Bulwark' ? 190 : 110);
   gridImpulse(e.x, e.y, 30);
+  G.hitstop = Math.max(G.hitstop, e.kind === 'Bulwark' ? 0.055 : 0.022);
   G.trauma = Math.min(1, G.trauma + (e.kind === 'Bulwark' ? 0.35 : 0.14));
   playExplosion(e.kind === 'Bulwark' ? 1.6 : 1);
   if (scored) {

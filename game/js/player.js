@@ -140,8 +140,11 @@ export function drawPlayer(ctx, time) {
   if (p.muzzle > 0) {
     ctx.fillStyle = '#FFF3B0';
     ctx.beginPath();
-    ctx.arc(24, -4, 3, 0, Math.PI * 2);
-    ctx.arc(24, 4, 3, 0, Math.PI * 2);
+    ctx.arc(26, 0, 8, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.fillStyle = '#FFFFFF';
+    ctx.beginPath();
+    ctx.arc(26, 0, 4, 0, Math.PI * 2);
     ctx.fill();
   }
   ctx.restore();
